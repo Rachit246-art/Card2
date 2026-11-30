@@ -400,31 +400,70 @@ function initSaveTheDate() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Photo Carousel
+   6. Photo Carousel & Program Highlights Single Slider
    -------------------------------------------------------------------------- */
 function initCarousel() {
-  const track = document.getElementById('carousel-track');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  const dots = document.querySelectorAll('.carousel-dot');
-  if (!track || dots.length === 0) return;
+  initSingleSlider({
+    trackId: 'carousel-track',
+    prevId: 'carousel-prev',
+    nextId: 'carousel-next',
+    dotSelector: '.carousel-dot',
+    counterId: 'carousel-counter',
+    captionId: 'carousel-caption',
+    slideSelector: '.carousel-slide',
+    autoMs: 5500,
+  });
+
+  initSingleSlider({
+    trackId: 'program-track',
+    prevId: 'program-prev',
+    nextId: 'program-next',
+    dotSelector: '.program-tab',
+    slideSelector: '.program-slide',
+    autoMs: 6500,
+  });
+}
+
+function initSingleSlider(opts) {
+  const track = document.getElementById(opts.trackId);
+  const prevBtn = document.getElementById(opts.prevId);
+  const nextBtn = document.getElementById(opts.nextId);
+  const dots = document.querySelectorAll(opts.dotSelector);
+  const slides = track ? track.querySelectorAll(opts.slideSelector) : [];
+  const counterEl = opts.counterId ? document.getElementById(opts.counterId) : null;
+  const captionEl = opts.captionId ? document.getElementById(opts.captionId) : null;
+  if (!track || slides.length === 0) return;
 
   let index = 0;
-  const total = dots.length;
+  const total = slides.length;
+  let timer = null;
 
   function goTo(i) {
     index = (i + total) % total;
     track.style.transform = `translateX(-${index * 100}%)`;
     dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+    if (counterEl) {
+      counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+    if (captionEl) {
+      captionEl.textContent = slides[index].dataset.caption || '';
+    }
   }
 
-  prevBtn?.addEventListener('click', () => goTo(index - 1));
-  nextBtn?.addEventListener('click', () => goTo(index + 1));
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => goTo(Number(dot.dataset.index || 0)));
-  });
+  function resetAuto() {
+    if (!opts.autoMs) return;
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => goTo(index + 1), opts.autoMs);
+  }
 
-  setInterval(() => goTo(index + 1), 5000);
+  prevBtn?.addEventListener('click', () => { goTo(index - 1); resetAuto(); });
+  nextBtn?.addEventListener('click', () => { goTo(index + 1); resetAuto(); });
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goTo(Number(dot.dataset.index || 0));
+      resetAuto();
+    });
+  });
 
   // Touch swipe support on mobile
   let touchStartX = 0;
@@ -433,8 +472,14 @@ function initCarousel() {
   }, { passive: true });
   track.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 40) goTo(dx < 0 ? index + 1 : index - 1);
-  });
+    if (Math.abs(dx) > 40) {
+      goTo(dx < 0 ? index + 1 : index - 1);
+      resetAuto();
+    }
+  }, { passive: true });
+
+  goTo(0);
+  resetAuto();
 }
 
 /* --------------------------------------------------------------------------

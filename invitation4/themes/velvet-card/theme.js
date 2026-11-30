@@ -63,21 +63,24 @@ window.THEME = (function () {
   }
   function T(cls, s) { return s.replace(/class="(corner)([^"]*)"/, 'class="$1$2 ' + cls + '"'); }
 
-  /* what sits behind each "page": the same four rangoli corners everywhere */
+  /* what sits behind each "page": varied rangoli corners, shafts, twinkles & bokeh */
+  function corners() { return T('c-tl', corner()) + T('c-tr', corner()) + T('c-bl', corner()) + T('c-br', corner()); }
+  function topCorners() { return T('c-tl', corner()) + T('c-tr', corner()); }
+  function bottomCorners() { return T('c-bl', corner()) + T('c-br', corner()); }
+  function diagCorners() { return T('c-tl', corner()) + T('c-br', corner()); }
   function pageDecor(key) {
     var B = '<div class="decor" aria-hidden="true">';
-    function corners() { return T('c-tl', corner()) + T('c-tr', corner()) + T('c-bl', corner()) + T('c-br', corner()); }
     switch (key) {
-      case 'hero':      return B + corners() + twinkles(10) + '</div>';
-      case 'date':      return B + shaft() + corners() + twinkles(10) + bokeh(6) + '</div>';
-      case 'sangeet':   return B + corners() + twinkles(12) + bokeh(8) + '</div>';
-      case 'wedding':   return B + shaft() + corners() + twinkles(14) + bokeh(8) + '</div>';
-      case 'reception': return B + corners() + twinkles(22) + bokeh(7) + '</div>';
-      case 'more':      return B + corners() + twinkles(8) + bokeh(5) + '</div>';
-      case 'story':     return B + corners() + twinkles(8) + bokeh(5) + '</div>';
-      case 'location':  return B + corners() + twinkles(8) + bokeh(5) + '</div>';
-      case 'rsvp':      return B + corners() + twinkles(8) + '</div>';
-      case 'closing':   return B + shaft() + corners() + twinkles(12) + bokeh(8) + '</div>';
+      case 'hero':      return B + topCorners() + twinkles(10) + '</div>';
+      case 'date':      return B + diagCorners() + twinkles(10) + '</div>';
+      case 'sangeet':   return B + bottomCorners() + twinkles(12) + '</div>';
+      case 'wedding':   return B + corners() + twinkles(14) + '</div>';
+      case 'reception': return B + topCorners() + twinkles(22) + '</div>';
+      case 'more':      return B + diagCorners() + twinkles(8) + '</div>';
+      case 'story':     return B + bottomCorners() + twinkles(8) + '</div>';
+      case 'location':  return B + topCorners() + twinkles(8) + '</div>';
+      case 'rsvp':      return B + diagCorners() + twinkles(8) + '</div>';
+      case 'closing':   return B + corners() + twinkles(12) + '</div>';
     }
     return '';
   }
@@ -130,9 +133,16 @@ window.THEME = (function () {
     icons: icons, map: map,
     entry: entry, tapSticker: tapSticker, videoOverlay: videoOverlay,
     pageDecor: pageDecor, closingDecor: rule, rule: rule,
-    bg: {   /* frames from the entry clip, blurred and washed behind every page */
-      date: 'assets/bg/card.jpg', sangeet: 'assets/bg/open.jpg', wedding: 'assets/bg/card.jpg', reception: 'assets/bg/cover.jpg',
-      more: 'assets/bg/card.jpg', story: 'assets/bg/open.jpg', location: 'assets/bg/card.jpg', rsvp: 'assets/bg/cover.jpg', closing: 'assets/bg/card.jpg'
+    bg: {   /* South Indian heritage parchment backgrounds */
+      date: 'assets/bg/bg-courtyard.jpg',
+      sangeet: 'assets/bg/bg-evening-lamps.jpg',
+      wedding: 'assets/bg/bg-temple-pillar.jpg',
+      reception: 'assets/bg/bg-evening-lamps.jpg',
+      more: 'assets/bg/bg-garland-bells.jpg',
+      story: 'assets/bg/bg-courtyard.jpg',
+      location: 'assets/bg/bg-temple-pillar.jpg',
+      rsvp: 'assets/bg/bg-garland-bells.jpg',
+      closing: 'assets/bg/bg-garland-bells.jpg'
     },
     foil: { stops: ['#a9792c', '#f1d88e', '#fff3c4', '#cfa04a', '#8a6024', '#ecd08a', '#b98a36'], ink: '#5a1626', label: 'Scratch here', shine: '#fff6d8' },
     fx: { petals: ['#f19a28', '#f7c242', '#e86a1c', '#ffe08a'], confetti: ['#f19a28', '#f7c242', '#b8283f', '#fff0c8', '#bb8c38'], sparkle: ['#fffaf0', '#f8e3a8', '#ffe9c8'] },

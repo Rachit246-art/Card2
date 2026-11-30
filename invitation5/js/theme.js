@@ -80,20 +80,23 @@ window.THEME = (function () {
   function CT(cls, svg) { return svg.replace('class="corner"', 'class="corner ' + cls + '"'); }
   function corners() { return CT('c-tl', corner()) + CT('c-tr', corner()) + CT('c-bl', corner()) + CT('c-br', corner()); }
 
-  /* what sits behind each "page": the same four rose corners on every page, plus petals and sparkles */
+  /* what sits behind each "page": varied floral branches, rose corners, fairy lights, petals & sparkles */
+  function topCorners() { return CT('c-tl', corner()) + CT('c-tr', corner()); }
+  function bottomCorners() { return CT('c-bl', corner()) + CT('c-br', corner()); }
+  function branches() { return branch().replace('class="branch"', 'class="branch c-tl"') + branch().replace('class="branch"', 'class="branch c-tr"'); }
   function pageDecor(key) {
     var B = '<div class="decor" aria-hidden="true">';
     switch (key) {
-      case 'hero':      return B + corners() + '</div>';
-      case 'date':      return B + corners() + petals(7) + '</div>';
-      case 'sangeet':   return B + corners() + petals(9) + '</div>';
+      case 'hero':      return B + topCorners() + '</div>';
+      case 'date':      return B + branches() + petals(7) + '</div>';
+      case 'sangeet':   return B + lights(6, 'd') + bottomCorners() + petals(9) + '</div>';
       case 'wedding':   return B + corners() + petals(10) + '</div>';
-      case 'reception': return B + corners() + petals(9, 'gold') + twinkles(14) + '</div>';
-      case 'more':      return B + corners() + petals(6) + '</div>';
-      case 'story':     return B + corners() + petals(5) + '</div>';
-      case 'location':  return B + corners() + petals(5) + '</div>';
+      case 'reception': return B + lights(7, 'n') + petals(9, 'gold') + twinkles(14) + '</div>';
+      case 'more':      return B + topCorners() + petals(6) + '</div>';
+      case 'story':     return B + branches() + petals(5) + '</div>';
+      case 'location':  return B + bottomCorners() + petals(5) + '</div>';
       case 'rsvp':      return B + corners() + petals(4) + '</div>';
-      case 'closing':   return B + corners() + petals(8) + '</div>';
+      case 'closing':   return B + branches() + bottomCorners() + petals(8) + '</div>';
     }
     return '';
   }

@@ -6,10 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initPreloaderAndHero();
   initScrollAnimations();
   initAudioPlayer();
+  initBlessingsRitual();
   initScratchCard();
   initSaveTheDate();
   initCarousel();
   initCountdown();
+  initWishesWall();
   initRsvpForm();
   initLanguageToggle();
 });
@@ -351,31 +353,83 @@ function initSaveTheDate() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Photo Carousel
+   6. Photo Carousel & Program Highlights Single Slider
    -------------------------------------------------------------------------- */
 function initCarousel() {
-  const track = document.getElementById('carousel-track');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  const dots = document.querySelectorAll('.carousel-dot');
-  if (!track || dots.length === 0) return;
+  initSingleSlider({
+    trackId: 'carousel-track',
+    prevId: 'carousel-prev',
+    nextId: 'carousel-next',
+    dotSelector: '.carousel-dot',
+    counterId: 'carousel-counter',
+    captionId: 'carousel-caption',
+    slideSelector: '.carousel-slide',
+    autoMs: 5500,
+  });
+
+  initSingleSlider({
+    trackId: 'program-track',
+    prevId: 'program-prev',
+    nextId: 'program-next',
+    dotSelector: '.program-tab',
+    slideSelector: '.program-slide',
+    autoMs: 6500,
+  });
+}
+
+function initSingleSlider(opts) {
+  const track = document.getElementById(opts.trackId);
+  const prevBtn = document.getElementById(opts.prevId);
+  const nextBtn = document.getElementById(opts.nextId);
+  const dots = document.querySelectorAll(opts.dotSelector);
+  const slides = track ? track.querySelectorAll(opts.slideSelector) : [];
+  const counterEl = opts.counterId ? document.getElementById(opts.counterId) : null;
+  const captionEl = opts.captionId ? document.getElementById(opts.captionId) : null;
+  if (!track || slides.length === 0) return;
 
   let index = 0;
-  const total = dots.length;
+  const total = slides.length;
+  let timer = null;
 
   function goTo(i) {
     index = (i + total) % total;
     track.style.transform = `translateX(-${index * 100}%)`;
     dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+    if (counterEl) {
+      counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+    if (captionEl) {
+      captionEl.textContent = slides[index].dataset.caption || '';
+    }
   }
 
-  prevBtn?.addEventListener('click', () => goTo(index - 1));
-  nextBtn?.addEventListener('click', () => goTo(index + 1));
+  function resetAuto() {
+    if (!opts.autoMs) return;
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => goTo(index + 1), opts.autoMs);
+  }
+
+  prevBtn?.addEventListener('click', () => { goTo(index - 1); resetAuto(); });
+  nextBtn?.addEventListener('click', () => { goTo(index + 1); resetAuto(); });
   dots.forEach((dot) => {
-    dot.addEventListener('click', () => goTo(Number(dot.dataset.index || 0)));
+    dot.addEventListener('click', () => {
+      goTo(Number(dot.dataset.index || 0));
+      resetAuto();
+    });
   });
 
-  setInterval(() => goTo(index + 1), 5000);
+  let startX = 0;
+  track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      goTo(dx < 0 ? index + 1 : index - 1);
+      resetAuto();
+    }
+  }, { passive: true });
+
+  goTo(0);
+  resetAuto();
 }
 
 /* --------------------------------------------------------------------------
@@ -431,6 +485,164 @@ function initRsvpForm() {
     feedback.classList.remove('hidden');
     form.reset();
   });
+}
+
+/* --------------------------------------------------------------------------
+   8b. Interactive Blessings & Sacred Diya Ritual
+   -------------------------------------------------------------------------- */
+function initBlessingsRitual() {
+  const petalBtn = document.getElementById('shower-petals-btn');
+  const counterEl = document.getElementById('blessing-counter');
+  const diyaCards = document.querySelectorAll('.diya-card');
+  const statusEl = document.getElementById('diya-status-msg');
+
+  let count = Number(localStorage.getItem('inv1_blessing_count') || 108);
+  if (counterEl) counterEl.textContent = String(count);
+
+  function burstPetals(total) {
+    const container = document.getElementById('scratch-sparkles');
+    if (!container) return;
+    const palette = ['#4a5c3d', '#b88f3d', '#d7a542', '#e9d8b4', '#d48c84'];
+    for (let i = 0; i < total; i++) {
+      const p = document.createElement('span');
+      p.className = 'top-confetti';
+      p.style.width = `${8 + Math.random() * 6}px`;
+      p.style.height = `${12 + Math.random() * 8}px`;
+      p.style.borderRadius = '80% 0 80% 0';
+      p.style.backgroundColor = palette[i % palette.length];
+      p.style.left = `${5 + Math.random() * 90}vw`;
+      container.appendChild(p);
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(
+          p,
+          { y: -20, opacity: 0.95, rotation: Math.random() * 180 },
+          {
+            y: window.innerHeight * (0.45 + Math.random() * 0.55),
+            x: (Math.random() - 0.5) * 140,
+            opacity: 0,
+            rotation: (Math.random() - 0.5) * 420,
+            duration: 2.1 + Math.random() * 1.4,
+            delay: Math.random() * 0.25,
+            ease: 'power1.out',
+            onComplete: () => p.remove(),
+          }
+        );
+      } else {
+        setTimeout(() => p.remove(), 2400);
+      }
+    }
+  }
+
+  petalBtn?.addEventListener('click', () => {
+    count += 1;
+    localStorage.setItem('inv1_blessing_count', String(count));
+    if (counterEl) counterEl.textContent = String(count);
+    burstPetals(28);
+    if (statusEl) {
+      statusEl.textContent = 'Thank you for showering Zayn & Nora with your blessings!';
+    }
+  });
+
+  diyaCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('is-lit');
+      const litCount = document.querySelectorAll('.diya-card.is-lit').length;
+      const wish = card.dataset.wish || 'Love';
+      if (statusEl) {
+        statusEl.textContent = litCount > 0
+          ? `${litCount} sacred diya${litCount > 1 ? 's' : ''} lit — blessing the couple with ${wish}.`
+          : 'Tap any diya to light a sacred blessing.';
+      }
+      if (card.classList.contains('is-lit')) burstPetals(10);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8c. Interactive Royal Wishes Wall & Song Requests
+   -------------------------------------------------------------------------- */
+function initWishesWall() {
+  const form = document.getElementById('wish-wall-form');
+  const listEl = document.getElementById('wishes-wall-list');
+  const vibeChips = document.querySelectorAll('.vibe-chip');
+  if (!form || !listEl) return;
+
+  let activeVibe = 'Classical Strings';
+  vibeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      vibeChips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeVibe = chip.dataset.vibe || 'Classical Strings';
+    });
+  });
+
+  const defaults = [
+    { id: 'w1', author: 'Amina & Tariq', vibe: 'Classical Strings', song: 'La Vie En Rose', note: 'Wishing you a lifetime of warmth, laughter, and endless grace.', likes: 12 },
+    { id: 'w2', author: 'Dr. Kabir Sen', vibe: 'Sufi & Soul', song: 'Afreen Afreen', note: 'May every chapter together shine brighter than the last!', likes: 9 },
+    { id: 'w3', author: 'Elena Vance', vibe: 'Dance Floor', song: 'Sooraj Ki Baahon Mein', note: 'Cannot wait to celebrate with you both in London!', likes: 15 },
+  ];
+
+  let wishes;
+  try {
+    wishes = JSON.parse(localStorage.getItem('inv1_wishes_wall') || 'null') || defaults;
+  } catch {
+    wishes = defaults;
+  }
+
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function render() {
+    listEl.innerHTML = wishes.slice(0, 6).map((w) => `
+      <article class="wish-card" data-id="${escapeHtml(w.id)}">
+        <div class="wish-card-head">
+          <span class="wish-author">${escapeHtml(w.author)}</span>
+          <span class="wish-vibe-tag">${escapeHtml(w.vibe)}</span>
+        </div>
+        <p class="wish-note">"${escapeHtml(w.note)}"</p>
+        <div class="wish-card-foot">
+          <span>${w.song ? '♪ ' + escapeHtml(w.song) : 'With warm blessings'}</span>
+          <button type="button" class="wish-like-btn ${w.liked ? 'liked' : ''}" data-like="${escapeHtml(w.id)}">
+            ♥ <span>${w.likes || 0}</span>
+          </button>
+        </div>
+      </article>
+    `).join('');
+
+    listEl.querySelectorAll('.wish-like-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.like;
+        const item = wishes.find((x) => x.id === id);
+        if (!item) return;
+        item.liked = !item.liked;
+        item.likes = (item.likes || 0) + (item.liked ? 1 : -1);
+        localStorage.setItem('inv1_wishes_wall', JSON.stringify(wishes));
+        render();
+      });
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const author = (document.getElementById('wish-author')?.value || '').trim();
+    const song = (document.getElementById('wish-song')?.value || '').trim();
+    const note = (document.getElementById('wish-note')?.value || '').trim();
+    if (!author || !note) return;
+
+    wishes.unshift({
+      id: 'w_' + Date.now(),
+      author,
+      vibe: activeVibe,
+      song,
+      note,
+      likes: 1,
+      liked: true,
+    });
+    localStorage.setItem('inv1_wishes_wall', JSON.stringify(wishes));
+    form.reset();
+    render();
+  });
+
+  render();
 }
 
 /* --------------------------------------------------------------------------
@@ -493,6 +705,17 @@ function initLanguageToggle() {
       accommodationBody: 'Special rates at The Grand Palace Hotel (5 min from venue). Use code WEDDING2026 when booking.',
       giftsHeading: 'Gifts',
       giftsBody: 'Your love, blessings, and presence are the greatest gifts we could ever ask for.',
+      blessingsHeading: 'Bless the Couple',
+      blessingsSub: 'Tap to shower petals or light a sacred blessing for Zayn & Nora',
+      showerPetals: 'Shower Petals & Blessings',
+      blessingsCountLabel: 'blessings showered',
+      wishLove: 'Love',
+      wishHarmony: 'Harmony',
+      wishProsperity: 'Prosperity',
+      wishForever: 'Forever',
+      wishesHeading: 'Wishes & Song Requests',
+      wishesSub: 'Leave a heartfelt note and pick a reception vibe for our playlist',
+      postWish: 'Post to Wishes Wall',
       rsvpHeading: 'RSVP',
       yourName: 'Your Name',
       attendingLabel: 'Will you be attending?',
@@ -552,6 +775,17 @@ function initLanguageToggle() {
       accommodationBody: 'द ग्रैंड पैलेस होटल (स्थल से 5 मिनट की दूरी) में विशेष दरें उपलब्ध हैं। बुकिंग के समय कोड WEDDING2026 का उपयोग करें।',
       giftsHeading: 'उपहार',
       giftsBody: 'आपका स्नेह, आशीर्वाद और उपस्थिति ही हमारे लिए सबसे बड़ा उपहार है।',
+      blessingsHeading: 'दंपति को आशीर्वाद दें',
+      blessingsSub: 'फूल बरसाने या पवित्र दीप जलाने के लिए टैप करें',
+      showerPetals: 'पुष्प और आशीर्वाद बरसाएं',
+      blessingsCountLabel: 'आशीर्वाद प्राप्त हुए',
+      wishLove: 'प्रेम',
+      wishHarmony: 'सामंजस्य',
+      wishProsperity: 'समृद्धि',
+      wishForever: 'सदा',
+      wishesHeading: 'शुभकामनाएं और गीत अनुरोध',
+      wishesSub: 'अपना स्नेहपूर्ण संदेश लिखें और रिसेप्शन के लिए गीत चुनें',
+      postWish: 'शुभकामना दीवार पर साझा करें',
       rsvpHeading: 'उपस्थिति की पुष्टि (RSVP)',
       yourName: 'आपका नाम',
       attendingLabel: 'क्या आप समारोह में शामिल होंगे?',

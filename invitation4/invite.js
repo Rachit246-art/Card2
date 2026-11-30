@@ -49,14 +49,14 @@ window.INVITE = {
 
   // Replace the photo files in assets/photos/ (jpg or webp, 4:5 portrait, about 900px wide).
   gallery: [
-    { src: "assets/photos/photo-1.svg", caption: "it started with a hello" },
-    { src: "assets/photos/photo-2.svg", caption: "chai, rain and endless talking" },
-    { src: "assets/photos/photo-3.svg", caption: "road trips with a shared playlist" },
-    { src: "assets/photos/photo-4.svg", caption: "the day we knew" },
-    { src: "assets/photos/photo-5.svg", caption: "meeting each other’s families" },
-    { src: "assets/photos/photo-6.svg", caption: "he asked, she laughed, then said yes" },
-    { src: "assets/photos/photo-7.svg", caption: "ring on, heart full" },
-    { src: "assets/photos/photo-8.svg", caption: "next stop: forever" }
+    { src: "assets/photos/photo-1.jpg", caption: "it started with a hello" },
+    { src: "assets/photos/photo-2.jpg", caption: "chai, rain and endless talking" },
+    { src: "assets/photos/photo-3.jpg", caption: "road trips with a shared playlist" },
+    { src: "assets/photos/photo-4.jpg", caption: "the day we knew" },
+    { src: "assets/photos/photo-5.jpg", caption: "meeting each other’s families" },
+    { src: "assets/photos/photo-6.jpg", caption: "he asked, she laughed, then said yes" },
+    { src: "assets/photos/photo-7.jpg", caption: "ring on, heart full" },
+    { src: "assets/photos/photo-8.jpg", caption: "next stop: forever" }
   ],
 
   // Number with country code, digits only. This is a dummy number: replace it.

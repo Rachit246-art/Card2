@@ -77,6 +77,12 @@
     clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
     pin: svgIcon('<path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/>'),
     wear: svgIcon('<path d="M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4z"/>'),
+    sparkle: svgIcon('<path d="m12 3 1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8-5.8-1.9 5.8-1.9L12 3z"/>'),
+    heart: svgIcon('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'),
+    celebrate: svgIcon('<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>'),
+    mail: svgIcon('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+    copy: svgIcon('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+    dir: svgIcon('<polygon points="3 11 22 2 13 21 11 13 3 11"/>'),
     prev: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     next: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
   };
@@ -188,6 +194,7 @@
 
   function dateHTML() {
     return sec('date', 'date', 'date-sec',
+      '<div class="sec-icon" aria-hidden="true">' + IC.sparkle + '</div>' +
       '<h2>' + esc(COPY.scratchTitle) + '</h2>' +
       '<p class="sub">' + esc(COPY.scratchSub) + '</p>' +
       '<div class="scratch" id="scratch-card" tabindex="0" role="button" aria-label="Scratch card. Scratch with your finger, or press Enter to reveal the date.">' +
@@ -203,6 +210,7 @@
       '</div>' +
       '<button class="link-btn" id="reveal-btn" type="button">' + esc(COPY.revealBtn) + '</button>' +
       '<div class="after-reveal" id="after" hidden>' +
+        '<div class="sec-icon sec-icon-sm" aria-hidden="true">' + IC.clock + '</div>' +
         '<h3>' + esc(COPY.countTitle) + '</h3>' +
         '<div class="count" id="count" role="timer" aria-live="off">' +
           [['d', COPY.days], ['h', COPY.hours], ['m', COPY.minutes], ['s', COPY.seconds]].map(function (x) {
@@ -227,10 +235,10 @@
         '<li>' + IC.wear + '<span><b>' + esc(f.dress) + '</b><em class="swatch-line"><i style="background:' + esc(f.swatch || f.color) + '"></i>' + esc(f.colorName) + '</em></span></li>' +
       '</ul>' +
       '<div class="pg-actions">' +
-        '<a class="btn" target="_blank" rel="noopener" href="' + esc(map) + '">' + esc(COPY.viewMap) + '</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="' + esc(map) + '">' + IC.pin + '<span>' + esc(COPY.viewMap) + '</span></a>' +
         '<div class="cal"><span>' + esc(COPY.calAdd) + '</span>' +
-          '<a class="chip-btn" data-cal="google" data-fn="' + esc(f.id) + '" target="_blank" rel="noopener" href="#">' + esc(COPY.calGoogle) + '</a>' +
-          '<button class="chip-btn" data-cal="ics" data-fn="' + esc(f.id) + '" type="button">' + esc(COPY.calApple) + '</button>' +
+          '<a class="chip-btn" data-cal="google" data-fn="' + esc(f.id) + '" target="_blank" rel="noopener" href="#">' + IC.cal + '<span>' + esc(COPY.calGoogle) + '</span></a>' +
+          '<button class="chip-btn" data-cal="ics" data-fn="' + esc(f.id) + '" type="button">' + IC.cal + '<span>' + esc(COPY.calApple) + '</span></button>' +
         '</div>' +
       '</div>');
   }
@@ -254,6 +262,7 @@
       '</article>';
     }).join('');
     return sec('more', 'more', 'more-sec',
+      '<div class="sec-icon" aria-hidden="true">' + IC.celebrate + '</div>' +
       '<h2>' + esc(COPY.moreTitle) + '</h2>' + (n > 1 ? '<p class="sub">' + esc(COPY.moreSub) + '</p>' : '') +
       '<div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="More celebrations. Use left and right arrow keys.">' + cards + '</div>' +
       (n > 1 ? '<div class="deck-ui">' +
@@ -268,6 +277,7 @@
     var g = D.gallery || [];
     if (!g.length) return '';
     return sec('story', 'story', 'story-sec',
+      '<div class="sec-icon" aria-hidden="true">' + IC.heart + '</div>' +
       '<h2>' + esc(COPY.storyTitle) + '</h2><p class="sub">' + esc(COPY.storySub) + '</p>' +
       '<div class="reel" id="reel" tabindex="0" aria-label="Photo gallery. Swipe or use the arrow keys.">' +
         g.map(function (p, i) {
@@ -283,24 +293,26 @@
 
   function locationHTML() {
     return sec('location', 'location', 'loc-sec',
+      '<div class="sec-icon" aria-hidden="true">' + IC.pin + '</div>' +
       '<h2>' + esc(COPY.locTitle) + '</h2>' +
-      '<a class="map" href="' + esc(W.mapsLink) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(W.venue) + ' in Google Maps">' + T.map + '<span class="map-chip">' + esc(COPY.locChip) + '</span></a>' +
+      '<a class="map" href="' + esc(W.mapsLink) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(W.venue) + ' in Google Maps">' + T.map + '<span class="map-chip">' + IC.pin + '<span>' + esc(COPY.locChip) + '</span></span></a>' +
       '<div class="addr"><h3>' + esc(W.venue) + '</h3><p id="addr-text">' + esc(W.address) + '</p></div>' +
       '<div class="row">' +
-        '<a class="btn" id="dir" target="_blank" rel="noopener" href="' + esc('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(W.venue + ', ' + W.address)) + '">' + esc(COPY.directions) + '</a>' +
-        '<button class="btn btn-alt" id="copy" type="button">' + esc(COPY.copyAddr) + '</button>' +
+        '<a class="btn" id="dir" target="_blank" rel="noopener" href="' + esc('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(W.venue + ', ' + W.address)) + '">' + IC.dir + '<span>' + esc(COPY.directions) + '</span></a>' +
+        '<button class="btn btn-alt" id="copy" type="button">' + IC.copy + '<span>' + esc(COPY.copyAddr) + '</span></button>' +
       '</div>');
   }
 
   function rsvpHTML() {
     if (!D.rsvp || D.rsvp.enabled === false) return '';
     return sec('rsvp', 'rsvp', 'rsvp-sec',
+      '<div class="sec-icon" aria-hidden="true">' + IC.mail + '</div>' +
       '<h2>' + esc(COPY.rsvpTitle) + '</h2><p class="sub">' + esc(COPY.rsvpSub) + '</p>' +
       '<form id="rsvp-form" novalidate>' +
         '<label for="rs-name">' + esc(COPY.rsvpName) + '</label>' +
         '<input id="rs-name" name="name" type="text" autocomplete="name" maxlength="60">' +
         '<p class="form-err" id="rs-err" role="alert" hidden>' + esc(COPY.rsvpNeedName) + '</p>' +
-        '<button class="btn btn-big" type="submit">' + esc(COPY.rsvpSend) + '</button>' +
+        '<button class="btn btn-big" type="submit">' + IC.mail + '<span>' + esc(COPY.rsvpSend) + '</span></button>' +
         '<p class="form-done" id="rs-done" hidden>' + esc(COPY.rsvpReady) + ' <a id="rs-link" href="#" target="_blank" rel="noopener">' + esc(COPY.rsvpOpen) + '</a></p>' +
       '</form>');
   }

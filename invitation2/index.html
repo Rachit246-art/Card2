@@ -135,7 +135,10 @@
     <!-- PRIORITY 4: COMPLETE INVITATION SECTIONS -->
     <main class="invitation-main">
       <!-- Section 2: Welcome Message -->
-      <section id="welcome" class="section-block bg-welcome">
+      <section id="welcome" class="section-block bg-welcome theme-border-swans">
+        <div class="section-ornament-wrap" aria-hidden="true">
+          <img src="./assets/elements/embroidered-swans.webp" alt="" class="section-element-img" loading="lazy" />
+        </div>
         <div class="section-container reveal-up">
           <div class="welcome-divider" aria-hidden="true">
             <span class="hairline"></span>
@@ -166,8 +169,16 @@
       </section>
 
       <!-- Section 3: Scratch to Reveal & Save the Date -->
-      <section id="scratch-section" class="section-block bg-general">
+      <section id="scratch-section" class="section-block bg-general theme-border-rings">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-ivory-rings.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5L4.8 8.2l5-.7L12 3z"/>
+            </svg>
+          </div>
           <h2 id="scratch-heading" class="section-heading pulse-heading" data-i18n="scratchHeading">Scratch to Reveal</h2>
           <div class="scratch-divider" aria-hidden="true">
             <span class="hairline"></span>
@@ -239,41 +250,98 @@
         </div>
       </section>
 
-      <!-- Section 4: Photo Carousel -->
-      <section id="gallery" class="section-block bg-general">
+      <!-- Section 4: Luxury Single-Slide Photo Gallery -->
+      <section id="gallery" class="section-block bg-general theme-border-locket">
         <div class="section-container reveal-up">
-          <div class="carousel-frame">
-            <div class="carousel-track" id="carousel-track">
-              <div class="carousel-slide">
-                <img src="./assets/slide-1.jpg" alt="Wedding moment 1" loading="lazy" />
-              </div>
-              <div class="carousel-slide">
-                <img src="./assets/slide-2.jpg" alt="Wedding moment 2" loading="lazy" />
-              </div>
-              <div class="carousel-slide">
-                <img src="./assets/slide-3.jpg" alt="Wedding moment 3" loading="lazy" />
-              </div>
-              <div class="carousel-slide">
-                <img src="./assets/slide-4.jpg" alt="Wedding moment 4" loading="lazy" />
-              </div>
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-royal-locket.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <circle cx="8.5" cy="10.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 19"/>
+            </svg>
+          </div>
+          <h2 class="section-heading" data-i18n="galleryHeading">Our Moments</h2>
+          <p class="section-subnote" data-i18n="gallerySub">Tap any photo to expand</p>
+
+          <div class="luxury-slider-shell" id="gallery-slider">
+            <div class="luxury-slider-topbar">
+              <span class="slider-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>Zayn &amp; Nora</span>
+              </span>
+              <span class="slider-counter" id="carousel-counter">01 / 08</span>
             </div>
 
-            <button class="carousel-btn prev" id="carousel-prev" type="button" aria-label="Previous photo">&#10094;</button>
-            <button class="carousel-btn next" id="carousel-next" type="button" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-frame">
+              <div class="carousel-track" id="carousel-track">
+                <div class="carousel-slide" data-caption="Where our forever began">
+                  <img src="./assets/gallery/photo-1.jpg" alt="Wedding moment 1" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Hand in hand through every season">
+                  <img src="./assets/gallery/photo-2.jpg" alt="Wedding moment 2" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Laughter, light, and quiet promises">
+                  <img src="./assets/gallery/photo-3.jpg" alt="Wedding moment 3" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Written in the stars">
+                  <img src="./assets/gallery/photo-4.jpg" alt="Wedding moment 4" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Two families, one celebration">
+                  <img src="./assets/gallery/photo-5.jpg" alt="Wedding moment 5" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Every detail filled with grace">
+                  <img src="./assets/gallery/photo-6.jpg" alt="Wedding moment 6" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="A timeless promise">
+                  <img src="./assets/gallery/photo-7.jpg" alt="Wedding moment 7" loading="lazy" />
+                </div>
+                <div class="carousel-slide" data-caption="Counting down to our forever">
+                  <img src="./assets/gallery/photo-8.jpg" alt="Wedding moment 8" loading="lazy" />
+                </div>
+              </div>
 
-            <div class="carousel-dots" id="carousel-dots">
-              <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
-              <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
-              <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
-              <button class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+              <button class="carousel-btn prev" id="carousel-prev" type="button" aria-label="Previous photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="carousel-btn next" id="carousel-next" type="button" aria-label="Next photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+
+            <div class="luxury-slider-footer">
+              <p class="slider-caption" id="carousel-caption">Where our forever began</p>
+              <div class="carousel-dots" id="carousel-dots">
+                <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+                <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+                <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+                <button class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+                <button class="carousel-dot" data-index="4" aria-label="Slide 5"></button>
+                <button class="carousel-dot" data-index="5" aria-label="Slide 6"></button>
+                <button class="carousel-dot" data-index="6" aria-label="Slide 7"></button>
+                <button class="carousel-dot" data-index="7" aria-label="Slide 8"></button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Section 5: Countdown -->
-      <section id="countdown" class="section-block bg-general">
+      <section id="countdown" class="section-block bg-general theme-border-key">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-gold-key.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+          </div>
           <h2 class="section-heading" data-i18n="countdownHeading">Counting Down to Forever</h2>
           <div class="countdown-grid">
             <div class="countdown-box">
@@ -296,15 +364,30 @@
         </div>
       </section>
 
-      <!-- Section 6: Program Timeline -->
-      <section id="timeline" class="section-block bg-general">
+      <!-- Section 6: Program Timeline + Program Single Slider -->
+      <section id="timeline" class="section-block bg-general theme-border-bouquet">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-terracotta-bouquet.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v4M16 2v4"/>
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+            </svg>
+          </div>
           <h2 class="section-heading" data-i18n="timelineHeading">Program Timeline</h2>
 
           <div class="timeline-card">
             <div class="timeline-day-header" data-i18n="timelineDay1">SUNDAY, JAN 31, 2027</div>
             <div class="timeline-list">
               <div class="timeline-item">
+                <div class="timeline-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 22h8M12 11v11M18 3H6l1 8a5 5 0 0 0 10 0l1-8z"/>
+                  </svg>
+                </div>
                 <div class="timeline-time">10:00 AM</div>
                 <div class="timeline-details">
                   <h3 data-i18n="guestArrival">Guest Arrival</h3>
@@ -313,6 +396,13 @@
                 </div>
               </div>
               <div class="timeline-item">
+                <div class="timeline-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="14" r="5"/>
+                    <circle cx="15" cy="14" r="5"/>
+                    <path d="M12 4l1.5 2.5L16 8l-2.5 1.5L12 12l-1.5-2.5L8 8l2.5-1.5L12 4z"/>
+                  </svg>
+                </div>
                 <div class="timeline-time">10:30 AM</div>
                 <div class="timeline-details">
                   <h3 data-i18n="weddingCeremony">Wedding Ceremony</h3>
@@ -325,6 +415,13 @@
             <div class="timeline-day-header second-day" data-i18n="timelineDay2">TUESDAY, FEB 2, 2027</div>
             <div class="timeline-list">
               <div class="timeline-item">
+                <div class="timeline-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <circle cx="18" cy="16" r="3"/>
+                  </svg>
+                </div>
                 <div class="timeline-time">7:30 PM</div>
                 <div class="timeline-details">
                   <h3 data-i18n="reception">Reception</h3>
@@ -333,12 +430,84 @@
               </div>
             </div>
           </div>
+
+          <!-- Program Gallery Single Slider -->
+          <div class="program-slider-block" id="program-slider">
+            <div class="program-slider-tabs" role="tablist" aria-label="Program highlights">
+              <button type="button" class="program-tab active" data-index="0">Arrival</button>
+              <button type="button" class="program-tab" data-index="1">Ceremony</button>
+              <button type="button" class="program-tab" data-index="2">Reception</button>
+              <button type="button" class="program-tab" data-index="3">Mahendi</button>
+              <button type="button" class="program-tab" data-index="4">Haldi</button>
+            </div>
+
+            <div class="program-slider-frame">
+              <div class="program-slider-track" id="program-track">
+                <div class="program-slide">
+                  <img src="./assets/programs/venue-palace.jpg" alt="Guest Arrival at Grand Palace Hall" loading="lazy" />
+                  <div class="program-slide-overlay">
+                    <span class="program-pill">Sun, Jan 31 · 10:00 AM</span>
+                    <h4>Guest Arrival &amp; Welcome</h4>
+                    <p>Grand Palace Hall Courtyard</p>
+                  </div>
+                </div>
+                <div class="program-slide">
+                  <img src="./assets/programs/event-wedding.jpg" alt="Wedding Ceremony" loading="lazy" />
+                  <div class="program-slide-overlay">
+                    <span class="program-pill">Sun, Jan 31 · 10:30 AM</span>
+                    <h4>Wedding Ceremony</h4>
+                    <p>Sacred Vows &amp; Blessings</p>
+                  </div>
+                </div>
+                <div class="program-slide">
+                  <img src="./assets/programs/event-reception.jpg" alt="Royal Reception" loading="lazy" />
+                  <div class="program-slide-overlay">
+                    <span class="program-pill">Tue, Feb 2 · 7:30 PM</span>
+                    <h4>Grand Reception</h4>
+                    <p>Candlelit Dinner &amp; Celebration</p>
+                  </div>
+                </div>
+                <div class="program-slide">
+                  <img src="./assets/programs/event-mehendi.jpg" alt="Mahendi Celebration" loading="lazy" />
+                  <div class="program-slide-overlay">
+                    <span class="program-pill">Thu, Jan 28 · 8:30 PM</span>
+                    <h4>Mahendi Evening</h4>
+                    <p>At Bride's House</p>
+                  </div>
+                </div>
+                <div class="program-slide">
+                  <img src="./assets/programs/event-sangeet.jpg" alt="Haldi Ceremony" loading="lazy" />
+                  <div class="program-slide-overlay">
+                    <span class="program-pill">Fri, Jan 29 · 8:00 PM</span>
+                    <h4>Haldi Ceremony</h4>
+                    <p>At Groom's House</p>
+                  </div>
+                </div>
+              </div>
+
+              <button class="carousel-btn prev" id="program-prev" type="button" aria-label="Previous program">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="carousel-btn next" id="program-next" type="button" aria-label="Next program">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- Section 7: Venue -->
-      <section id="venue" class="section-block bg-general">
+      <section id="venue" class="section-block bg-general theme-border-villa">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-villa.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
           <h2 class="section-heading" data-i18n="venueHeading">Venue</h2>
           <p class="venue-title" data-i18n="venueName">Grand Palace Hall</p>
           <p class="venue-address" data-i18n="venueAddress">City centre, London</p>
@@ -368,8 +537,16 @@
       </section>
 
       <!-- Section 8: Dress Code (Interactive 3D Flip Cards) -->
-      <section id="dress-code" class="section-block bg-general">
+      <section id="dress-code" class="section-block bg-general theme-border-guests">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-wedding-guests.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2 4h-4l2-4zM9 6l-5 4 3 3 2-2v10h6V11l2 2 3-3-5-4"/>
+            </svg>
+          </div>
           <h2 class="section-heading" data-i18n="dressCodeHeading">Dress Code</h2>
           <p class="interaction-hint" data-i18n="tapCardHint">Tap a card to reveal styling tips</p>
           <div class="info-cards-grid">
@@ -504,8 +681,17 @@
       </section>
 
       <!-- Section 13: RSVP Form -->
-      <section id="rsvp" class="section-block bg-general">
+      <section id="rsvp" class="section-block bg-general theme-border-envelope">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap" aria-hidden="true">
+            <img src="./assets/elements/embroidered-majestic-envelope.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
+          <div class="section-icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
           <h2 class="section-heading" data-i18n="rsvpHeading">RSVP</h2>
           <form id="rsvp-form" class="rsvp-form" novalidate>
             <div class="form-group">
@@ -561,6 +747,9 @@
       <!-- Section 14: Closing & Footer -->
       <footer class="section-block bg-end closing-section">
         <div class="section-container reveal-up">
+          <div class="section-ornament-wrap closing-ornament" aria-hidden="true">
+            <img src="./assets/elements/embroidered-calla-lilies.webp" alt="" class="section-element-img" loading="lazy" />
+          </div>
           <div class="wavy-divider" aria-hidden="true">
             <svg viewBox="0 0 400 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M10 12 Q 80 2, 150 12 T 290 12 T 390 12" stroke="rgba(74, 92, 61, 0.25)" stroke-width="1" fill="none" />

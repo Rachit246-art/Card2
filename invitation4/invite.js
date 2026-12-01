@@ -64,7 +64,7 @@ window.INVITE = {
 
   // The opening clip. Leave video empty to use the built-in animated gate.
   // Put your Flow clip and two frames from it in assets/entry/ (entry.mp4, poster.jpg = first frame, end.jpg = last frame).
-  entry: { video: "assets/entry/entry.mp4", poster: "assets/entry/poster.jpg", endFrame: "assets/entry/end-clean.jpg", tapLabel: "tap to open", videoSound: true },
+  entry: { video: "assets/entry/entry.mp4", poster: "assets/entry/poster.jpg", endFrame: "assets/entry/hero-custom-bg.jpg", tapLabel: "tap to open", videoSound: true },
 
   // Leave bgm empty to use the built-in generative bells. Or add a licensed MP3:
   //   bgm: "assets/audio/bgm.mp3"

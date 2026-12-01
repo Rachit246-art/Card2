@@ -191,6 +191,23 @@
             '<figure class="hero-portrait"><img src="' + esc(D.gallery[0].src) + '" alt="' + esc(D.gallery[0].caption || '') + '" loading="eager" decoding="async"></figure>' +
             '<figure class="hero-portrait"><img src="' + esc(D.gallery[1].src) + '" alt="' + esc(D.gallery[1].caption || '') + '" loading="eager" decoding="async"></figure>' +
           '</div>' : '') +
+        '<div class="hero-3d-wrap" aria-hidden="true">' +
+          '<div class="hero-3d-stage">' +
+            '<div class="hero-3d-halo"></div>' +
+            '<div class="hero-3d-coin">' +
+              '<div class="coin-face coin-front">' +
+                '<span class="coin-ring"></span>' +
+                '<span class="coin-mono"><b>' + esc(g.first[0]) + '</b><i>&amp;</i><b>' + esc(b.first[0]) + '</b></span>' +
+              '</div>' +
+              '<div class="coin-face coin-back">' +
+                '<span class="coin-ring"></span>' +
+                '<span class="coin-sub">Shubh<br>Vivah</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-3d-shadow"></div>' +
+          '<p class="hero-3d-caption">Two Hearts · One Sacred Union</p>' +
+        '</div>' +
         (guest ? '<p class="guest-chip"><span>made for</span> <b id="guest-name"></b></p>' : '') +
       '</div>' +
       '<a class="cue" href="#date">' + esc(COPY.heroCue) + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>' +
@@ -214,6 +231,16 @@
         '<i class="shine" aria-hidden="true"></i>' +
       '</div>' +
       '<button class="link-btn" id="reveal-btn" type="button">' + esc(COPY.revealBtn) + '</button>' +
+      '<div class="date-3d-wrap" aria-hidden="true">' +
+        '<div class="date-3d-stage">' +
+          '<div class="date-3d-halo"></div>' +
+          '<div class="date-3d-badge">' +
+            '<div class="date-badge-face date-badge-front">' + (T.icons && T.icons.kalash ? T.icons.kalash : IC.sparkle) + '</div>' +
+            '<div class="date-badge-face date-badge-back">' + (T.icons && T.icons.pheras ? T.icons.pheras : IC.sparkle) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="date-3d-shadow"></div>' +
+      '</div>' +
       '<div class="after-reveal" id="after" hidden>' +
         '<div class="sec-icon sec-icon-sm" aria-hidden="true">' + IC.clock + '</div>' +
         '<h3>' + esc(COPY.countTitle) + '</h3>' +
@@ -228,10 +255,23 @@
 
   function pageHTML(f, i) {
     var key = LOOKS[i % 3], d = dayInfo(f.date), icon = (T.icons && T.icons[f.icon]) || '';
+    var backIcon = (f.icon === 'sangeet' && T.icons && T.icons.sangeetBack)
+      ? T.icons.sangeetBack
+      : '<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="60" cy="60" r="28"/><path d="M60 20v16M60 84v16M20 60h16M84 60h16M32 32l11 11M77 77l11 11M88 32L77 43M43 77L32 88"/><circle cx="60" cy="60" r="8"/></g></svg>';
     var addr = f.address || (W.venue && String(f.venue).indexOf(W.venue) === 0 ? W.address : '');
     var map = f.mapsLink || W.mapsLink;
     return sec(key, f.id, 'fn-page',
-      '<div class="pg-icon">' + icon + '</div>' +
+      '<div class="pg-icon-3d" aria-hidden="true">' +
+        '<div class="pg-icon-stage">' +
+          '<div class="pg-orbit pg-orbit-1"></div>' +
+          '<div class="pg-orbit pg-orbit-2"></div>' +
+          '<div class="pg-coin">' +
+            '<div class="pg-coin-face pg-coin-front">' + icon + '</div>' +
+            '<div class="pg-coin-face pg-coin-back">' + backIcon + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pg-icon-shadow"></div>' +
+      '</div>' +
       '<h2 class="pg-title">' + esc(f.name) + '</h2>' +
       '<div class="dateplate"><p class="dp-dow">' + esc(d.dow) + '</p><p class="dp-day">' + d.day + '</p><p class="dp-mon">' + esc(d.mon + ' ' + d.year) + '</p></div>' +
       '<ul class="pg-facts">' +
@@ -254,6 +294,9 @@
     var cards = deckFns.map(function (f, i) {
       var d = dayInfo(f.date), bg = f.color || '#f3d9dc', fg = onColor(bg);
       var icon = (T.icons && T.icons[f.icon]) || '';
+      var portraitPool = [0, 1, 2, 6, 7];
+      var gIdx = portraitPool[i % portraitPool.length];
+      var photoSrc = f.photo || (D.gallery && D.gallery[gIdx] ? D.gallery[gIdx].src : (D.gallery && D.gallery[0] ? D.gallery[0].src : ''));
       return '<article class="deck-card" data-o="' + (i > 3 ? 'x' : i) + '" style="--card:' + esc(bg) + ';--on:' + fg + '" aria-label="' + esc(f.name) + ', ' + (i + 1) + ' of ' + n + '">' +
         '<div class="card-art">' + icon + '</div>' +
         '<h3>' + esc(f.name) + '</h3>' +
@@ -263,6 +306,7 @@
           '<li>' + IC.pin + '<span>' + esc(f.venue) + '</span></li>' +
           '<li>' + IC.wear + '<span>' + esc(f.dress) + '</span></li>' +
         '</ul>' +
+        (photoSrc ? '<figure class="card-photo"><img src="' + esc(photoSrc) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async"></figure>' : '') +
         '<p class="theme-chip"><i style="background:' + esc(f.swatch || bg) + '"></i>' + esc(f.colorName) + '</p>' +
       '</article>';
     }).join('');
@@ -413,7 +457,7 @@
       document.body.classList.remove('is-locked');
       window.scrollTo(0, 0);
       document.body.classList.add('is-live');
-      FX.ambient(true);
+      FX.ambient(false);
       setTimeout(function () { FX.burst(window.innerWidth / 2, window.innerHeight * 0.34, 28); }, 250);
       setTimeout(function () { if (entry && entry.parentNode) entry.parentNode.removeChild(entry); }, 1400);
     }
@@ -468,38 +512,49 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       var i, k;
-      // 1. liquid metal: diagonal bands of light and shade
+      // 1. burnished gold-leaf metallic base
       var g = ctx.createLinearGradient(0, 0, w, h);
-      foil.stops.forEach(function (c, n) { g.addColorStop(n / (foil.stops.length - 1), c); });
+      ['#9d6b18', '#deb048', '#fce792', '#c8922c', '#f3d274', '#8e5e14'].forEach(function (c, n, arr) { g.addColorStop(n / (arr.length - 1), c); });
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      // 2. brushed-metal streaks
-      for (i = 0; i < 260; i++) {
-        var y0 = Math.random() * h, x0 = Math.random() * w, len = 18 + Math.random() * 90;
-        ctx.strokeStyle = Math.random() > 0.5 ? 'rgba(255,250,225,' + (0.05 + Math.random() * 0.1) + ')' : 'rgba(110,72,18,' + (0.04 + Math.random() * 0.08) + ')';
-        ctx.lineWidth = 0.6 + Math.random() * 0.8; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + len, y0 + (Math.random() - 0.5) * 1.5); ctx.stroke();
+      // 2. organic hammered gold-leaf texture
+      for (i = 0; i < 320; i++) {
+        var y0 = Math.random() * h, x0 = Math.random() * w, len = 14 + Math.random() * 68;
+        ctx.strokeStyle = Math.random() > 0.48 ? 'rgba(255,248,210,' + (0.06 + Math.random() * 0.12) + ')' : 'rgba(98,60,12,' + (0.05 + Math.random() * 0.1) + ')';
+        ctx.lineWidth = 0.7 + Math.random() * 1.1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + len, y0 + (Math.random() - 0.5) * 4); ctx.stroke();
       }
-      // 3. a soft pool of light behind the label, so the words stay readable
-      var rg = ctx.createRadialGradient(w / 2, h * 0.52, 4, w / 2, h * 0.52, w * 0.5);
-      rg.addColorStop(0, 'rgba(255,246,214,.5)'); rg.addColorStop(1, 'rgba(255,246,214,0)');
+      // 3. warm golden sheen at the center behind the lotus
+      var rg = ctx.createRadialGradient(w / 2, h * 0.5, 6, w / 2, h * 0.5, w * 0.48);
+      rg.addColorStop(0, 'rgba(255,248,214,.42)'); rg.addColorStop(1, 'rgba(255,248,214,0)');
       ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
-      // 4. embossed diamond lattice with a dot at each crossing
-      ctx.lineWidth = 1.1;
+      // 4. embossed double rounded border + corner botanical flourishes
+      ctx.lineWidth = 1.15;
+      emboss(function () { rr(ctx, 8, 8, w - 16, h - 16, 13); ctx.stroke(); });
+      emboss(function () { rr(ctx, 13, 13, w - 26, h - 26, 10); ctx.stroke(); });
+      function petal(cx, cy, ang, len, wid) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        ctx.beginPath(); ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(wid, -len * 0.55, 0, -len);
+        ctx.quadraticCurveTo(-wid, -len * 0.55, 0, 0);
+        ctx.closePath(); ctx.stroke(); ctx.restore();
+      }
       emboss(function () {
-        var s = 26;
-        ctx.beginPath();
-        for (k = -h; k < w + h; k += s) { ctx.moveTo(k, 0); ctx.lineTo(k + h, h); ctx.moveTo(k + h, 0); ctx.lineTo(k, h); }
-        ctx.stroke();
-        for (k = 0; k < w + s; k += s) for (var m = 0; m < h + s; m += s) { ctx.beginPath(); ctx.arc(k, m, 1.5, 0, 6.2832); ctx.fill(); }
+        // Center embossed Indian Lotus
+        var lx = w / 2, ly = h * 0.58, ls = Math.min(w, h) * 0.24;
+        petal(lx, ly, 0, ls * 1.12, ls * 0.34);
+        petal(lx, ly, -0.38, ls * 0.96, ls * 0.3);
+        petal(lx, ly, 0.38, ls * 0.96, ls * 0.3);
+        petal(lx, ly, -0.78, ls * 0.82, ls * 0.26);
+        petal(lx, ly, 0.78, ls * 0.82, ls * 0.26);
+        petal(lx, ly, -1.16, ls * 0.66, ls * 0.22);
+        petal(lx, ly, 1.16, ls * 0.66, ls * 0.22);
+        ctx.beginPath(); ctx.moveTo(lx - ls * 0.65, ly + 4); ctx.quadraticCurveTo(lx, ly + 10, lx + ls * 0.65, ly + 4); ctx.stroke();
+        // Corner floral motifs
+        [[26, 26, 2.35], [w - 26, 26, -2.35], [26, h - 26, 0.78], [w - 26, h - 26, -0.78]].forEach(function (c) {
+          petal(c[0], c[1], c[2], 16, 6);
+          petal(c[0], c[1], c[2] - 0.5, 13, 5);
+          petal(c[0], c[1], c[2] + 0.5, 13, 5);
+        });
       });
-      // 5. embossed double frame
-      emboss(function () { rr(ctx, 9, 9, w - 18, h - 18, 14); ctx.stroke(); });
-      emboss(function () { rr(ctx, 15, 15, w - 30, h - 30, 10); ctx.stroke(); });
-      // 6. embossed label and ornament
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      var fs = Math.round(w * 0.15); ctx.font = fs + 'px ' + (T.foilFont || 'Georgia, serif');
-      emboss(function () { ctx.fillText(foil.label || COPY.scratchMe, w / 2, h * 0.55); });
-      ctx.fillStyle = foil.ink; ctx.globalAlpha = 0.82; ctx.fillText(foil.label || COPY.scratchMe, w / 2, h * 0.55); ctx.globalAlpha = 1;
-      emboss(function () { ctx.beginPath(); ctx.moveTo(w * 0.3, h * 0.33); ctx.lineTo(w * 0.46, h * 0.33); ctx.moveTo(w * 0.54, h * 0.33); ctx.lineTo(w * 0.7, h * 0.33); ctx.stroke(); ctx.beginPath(); ctx.moveTo(w / 2, h * 0.33 - 6); ctx.lineTo(w / 2 + 6, h * 0.33); ctx.lineTo(w / 2, h * 0.33 + 6); ctx.lineTo(w / 2 - 6, h * 0.33); ctx.closePath(); ctx.fill(); });
       // 7. fine grain, like real foil
       var img = ctx.getImageData(0, 0, cv.width, cv.height), d = img.data, n;
       for (i = 0; i < d.length; i += 4) { n = (Math.random() - 0.5) * 24; d[i] += n; d[i + 1] += n; d[i + 2] += n * 0.8; }
@@ -770,6 +825,82 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { if (Sound.isPlaying()) { resumeOnShow = true; Sound.pause(); } }
       else if (resumeOnShow) { resumeOnShow = false; Sound.resume(); }
+    });
+  })();
+
+  /* ---------------- rotating & floating flower accents around boxes ---------------- */
+  (function boxFlowers() {
+    var bloomSVG =
+      '<svg viewBox="0 0 40 40" aria-hidden="true">' +
+        '<g fill="#f7c242" fill-opacity=".88" stroke="#a9792c" stroke-width=".9">' +
+          '<ellipse cx="20" cy="9" rx="4.2" ry="7.2"/>' +
+          '<ellipse cx="20" cy="31" rx="4.2" ry="7.2"/>' +
+          '<ellipse cx="9" cy="20" rx="7.2" ry="4.2"/>' +
+          '<ellipse cx="31" cy="20" rx="7.2" ry="4.2"/>' +
+          '<ellipse cx="12.2" cy="12.2" rx="4" ry="6.5" transform="rotate(-45 12.2 12.2)"/>' +
+          '<ellipse cx="27.8" cy="27.8" rx="4" ry="6.5" transform="rotate(-45 27.8 27.8)"/>' +
+          '<ellipse cx="27.8" cy="12.2" rx="4" ry="6.5" transform="rotate(45 27.8 12.2)"/>' +
+          '<ellipse cx="12.2" cy="27.8" rx="4" ry="6.5" transform="rotate(45 12.2 27.8)"/>' +
+        '</g>' +
+        '<circle cx="20" cy="20" r="4.6" fill="#7a1f33" stroke="#f6dfa0" stroke-width="1"/>' +
+      '</svg>';
+    $$('.dateplate, .pg-facts, #rsvp-form, .polaroid, .deck').forEach(function (box) {
+      var a = document.createElement('span');
+      a.className = 'box-bloom bloom-a';
+      a.setAttribute('aria-hidden', 'true');
+      a.innerHTML = bloomSVG;
+      var b = document.createElement('span');
+      b.className = 'box-bloom bloom-b';
+      b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = bloomSVG;
+      box.appendChild(a);
+      box.appendChild(b);
+    });
+  })();
+
+  /* ---------------- slow graceful scroll-reveal choreography ---------------- */
+  (function slowScrollReveal() {
+    var secs = $$('.pg');
+    secs.forEach(function (sec) {
+      var kids = Array.prototype.slice.call(sec.querySelectorAll('.pg-inner > *'));
+      kids.forEach(function (el, idx) {
+        el.classList.add('reveal-item');
+        el.style.setProperty('--rv-d', (idx * 140) + 'ms');
+      });
+    });
+    if (reduce || !('IntersectionObserver' in window)) {
+      secs.forEach(function (s) { s.classList.add('is-shown'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-shown');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  })();
+
+  /* ---------------- interactive 3D pointer tilt on cards ---------------- */
+  (function tilt3D() {
+    if (reduce) return;
+    $$('.dateplate, .pg-facts, .map, #rsvp-form, .polaroid, .hero-portrait').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = el.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width) - 0.5;
+        var ny = ((e.clientY - r.top) / r.height) - 0.5;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--rx', (-ny * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (nx * 12).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.classList.remove('is-tilting');
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      });
     });
   })();
 

@@ -63,7 +63,7 @@ window.THEME = (function () {
   }
   function T(cls, s) { return s.replace(/class="(corner)([^"]*)"/, 'class="$1$2 ' + cls + '"'); }
 
-  /* what sits behind each "page": varied rangoli corners, shafts, twinkles & bokeh */
+  /* what sits behind each "page": minimal framing so the typography and flow breathe */
   function corners() { return T('c-tl', corner()) + T('c-tr', corner()) + T('c-bl', corner()) + T('c-br', corner()); }
   function topCorners() { return T('c-tl', corner()) + T('c-tr', corner()); }
   function bottomCorners() { return T('c-bl', corner()) + T('c-br', corner()); }
@@ -71,16 +71,16 @@ window.THEME = (function () {
   function pageDecor(key) {
     var B = '<div class="decor" aria-hidden="true">';
     switch (key) {
-      case 'hero':      return B + topCorners() + twinkles(10) + '</div>';
-      case 'date':      return B + diagCorners() + twinkles(10) + '</div>';
-      case 'sangeet':   return B + bottomCorners() + twinkles(12) + '</div>';
-      case 'wedding':   return B + corners() + twinkles(14) + '</div>';
-      case 'reception': return B + topCorners() + twinkles(22) + '</div>';
-      case 'more':      return B + diagCorners() + twinkles(8) + '</div>';
-      case 'story':     return B + bottomCorners() + twinkles(8) + '</div>';
-      case 'location':  return B + topCorners() + twinkles(8) + '</div>';
-      case 'rsvp':      return B + diagCorners() + twinkles(8) + '</div>';
-      case 'closing':   return B + corners() + twinkles(12) + '</div>';
+      case 'hero': return B + '</div>';
+      case 'date': return B + '</div>';
+      case 'sangeet': return B + bottomCorners() + '</div>';
+      case 'wedding': return B + corners() + '</div>';
+      case 'reception': return B + '</div>';
+      case 'more': return B + diagCorners() + '</div>';
+      case 'story': return B + shaft() + corners() + '</div>';
+      case 'location': return B + '</div>';
+      case 'rsvp': return B + '</div>';
+      case 'closing': return B + corners() + '</div>';
     }
     return '';
   }
@@ -96,6 +96,7 @@ window.THEME = (function () {
   icons.haldi = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M24 68h72c-2 20-16 32-36 34S26 88 24 68z" ' + F + '/><path d="M60 64c-9-6-12-15-8-26 6 2 10 8 8 26z"/><path d="M60 64c9-6 12-15 8-26-6 2-10 8-8 26z"/><path d="M60 64c-12-2-20-9-22-20 8-1 17 4 22 20z"/><path d="M60 64c12-2 20-9 22-20-8-1-17 4-22 20z"/><circle cx="60" cy="58" r="3"/><path d="M48 106h24"/></g></svg>';
   icons.mehendi = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M70 18C42 20 28 44 34 68c5 20 22 32 40 28 16-4 24-20 18-34-5-12-18-14-26-6-6 6-4 15 3 17" ' + F + '/><path d="M70 18c10 2 18 8 22 17"/><circle cx="48" cy="58" r="3"/><circle cx="54" cy="76" r="2.4"/><circle cx="40" cy="72" r="2"/><path d="M46 44c6-8 14-12 22-12"/></g></svg>';
   icons.sangeet = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M30 46q30-10 60 0v38q-30 10-60 0z" ' + F + '/><ellipse cx="30" cy="65" rx="6" ry="19"/><ellipse cx="90" cy="65" rx="6" ry="19"/><path d="M36 50l9 30 15-27 15 27 9-30"/><path d="M92 24v-12l12 3v12"/><circle cx="88" cy="25" r="3.4" ' + F + '/><circle cx="100" cy="28" r="3.4" ' + F + '/></g></svg>';
+  icons.sangeetBack = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M44 76V30l38-8v44"/><circle cx="36" cy="80" r="10" ' + F + '/><circle cx="74" cy="72" r="10" ' + F + '/><path d="M44 42l38-8"/><path d="M22 28c6-8 14-8 20 0M94 42c6 8 6 18 0 26M24 54c-4-6-4-14 0-20"/></g></svg>';
   icons.baraat = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M16 62Q60-2 104 62q-11-8-22 0-11-8-22 0-11-8-22 0-11-8-22 0z" ' + F + '/><path d="M60 62v44q0 8 8 8"/><path d="M60 20V10"/><circle cx="60" cy="8" r="2.6"/><path d="M60 26c-14 8-24 18-30 34M60 26c14 8 24 18 30 34"/><path d="M36 70v8M48 70v8M60 70v8M72 70v8M84 70v8"/></g></svg>';
   icons.pheras = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M60 10C47 32 42 46 49 58c5 8 17 8 22 0 7-12 2-26-11-48z" ' + F + '/><path d="M60 38c-5 8-6 14-3 18 3 4 9 1 9-5 0-4-3-8-6-13z"/><circle cx="48" cy="90" r="14"/><circle cx="72" cy="90" r="14"/><path d="M52 74l8-6 8 6" stroke-width="1.4"/></g></svg>';
   icons.disco = '<svg viewBox="0 0 120 120" aria-hidden="true"><g ' + L + '><path d="M26 30h30l-2 22c-1 9-6 14-13 14s-12-5-13-14z" ' + F + ' transform="rotate(-14 41 48)"/><path d="M64 30h30l-2 22c-1 9-6 14-13 14s-12-5-13-14z" ' + F + ' transform="rotate(14 79 48)"/><path d="M34 66l-8 36M86 66l8 36"/><path d="M18 104h16M86 104h16"/><path d="M60 16v-6M50 20l-3-5M70 20l3-5"/></g></svg>';
@@ -104,13 +105,13 @@ window.THEME = (function () {
   /* ---------- venue map: ivory plan, gold roads, a marigold-and-maroon pin ---------- */
   var map =
     '<svg class="map-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map showing the venue location">' +
-      '<rect width="400" height="300" fill="#f6ebd2"/>' +
-      '<path d="M0 232C60 214 92 258 150 248s80 36 150 52H0z" fill="#e3dccb"/><path d="M0 232C60 214 92 258 150 248s80 36 150 52" fill="none" stroke="#d3c8ae" stroke-width="1.5"/>' +
-      '<rect x="22" y="22" width="108" height="74" rx="6" fill="#dfe3bf"/><g fill="#c7d19c"><circle cx="50" cy="48" r="10"/><circle cx="80" cy="40" r="8"/><circle cx="98" cy="68" r="10"/><circle cx="58" cy="76" r="7"/></g>' +
-      '<g fill="#fbf3df" stroke="#e6d6b2" stroke-width="1"><rect x="152" y="24" width="62" height="52" rx="3"/><rect x="232" y="24" width="40" height="52" rx="3"/><rect x="298" y="24" width="82" height="52" rx="3"/><rect x="22" y="176" width="112" height="40" rx="3"/><rect x="152" y="176" width="70" height="40" rx="3"/><rect x="300" y="176" width="80" height="40" rx="3"/></g>' +
-      '<g fill="none" stroke-linecap="round"><path d="M-10 142C90 128 190 170 410 134" stroke="#c4973f" stroke-width="18"/><path d="M-10 142C90 128 190 170 410 134" stroke="#fff8e6" stroke-width="13"/><path d="M138-10C150 80 118 200 170 310" stroke="#c4973f" stroke-width="15"/><path d="M138-10C150 80 118 200 170 310" stroke="#fff8e6" stroke-width="10"/><path d="M290-10L276 310" stroke="#c4973f" stroke-width="15"/><path d="M290-10L276 310" stroke="#fff8e6" stroke-width="10"/></g>' +
-      '<circle cx="146" cy="146" r="16" fill="#fff8e6" stroke="#c4973f" stroke-width="1.5"/>' +
-      '<g transform="translate(283 140)"><circle class="pulse" cx="0" cy="0" r="12" fill="none" stroke="#7a1f33" stroke-width="2"/><g class="pin-g"><path d="M0 0C-13-19-20-30-20-41a20 20 0 1 1 40 0c0 11-7 22-20 41z" fill="#7a1f33"/><circle cx="0" cy="-41" r="11" fill="#fff8e6"/><circle cx="0" cy="-41" r="5" fill="#f19a28"/></g></g>' +
+    '<rect width="400" height="300" fill="#f6ebd2"/>' +
+    '<path d="M0 232C60 214 92 258 150 248s80 36 150 52H0z" fill="#e3dccb"/><path d="M0 232C60 214 92 258 150 248s80 36 150 52" fill="none" stroke="#d3c8ae" stroke-width="1.5"/>' +
+    '<rect x="22" y="22" width="108" height="74" rx="6" fill="#dfe3bf"/><g fill="#c7d19c"><circle cx="50" cy="48" r="10"/><circle cx="80" cy="40" r="8"/><circle cx="98" cy="68" r="10"/><circle cx="58" cy="76" r="7"/></g>' +
+    '<g fill="#fbf3df" stroke="#e6d6b2" stroke-width="1"><rect x="152" y="24" width="62" height="52" rx="3"/><rect x="232" y="24" width="40" height="52" rx="3"/><rect x="298" y="24" width="82" height="52" rx="3"/><rect x="22" y="176" width="112" height="40" rx="3"/><rect x="152" y="176" width="70" height="40" rx="3"/><rect x="300" y="176" width="80" height="40" rx="3"/></g>' +
+    '<g fill="none" stroke-linecap="round"><path d="M-10 142C90 128 190 170 410 134" stroke="#c4973f" stroke-width="18"/><path d="M-10 142C90 128 190 170 410 134" stroke="#fff8e6" stroke-width="13"/><path d="M138-10C150 80 118 200 170 310" stroke="#c4973f" stroke-width="15"/><path d="M138-10C150 80 118 200 170 310" stroke="#fff8e6" stroke-width="10"/><path d="M290-10L276 310" stroke="#c4973f" stroke-width="15"/><path d="M290-10L276 310" stroke="#fff8e6" stroke-width="10"/></g>' +
+    '<circle cx="146" cy="146" r="16" fill="#fff8e6" stroke="#c4973f" stroke-width="1.5"/>' +
+    '<g transform="translate(283 140)"><circle class="pulse" cx="0" cy="0" r="12" fill="none" stroke="#7a1f33" stroke-width="2"/><g class="pin-g"><path d="M0 0C-13-19-20-30-20-41a20 20 0 1 1 40 0c0 11-7 22-20 41z" fill="#7a1f33"/><circle cx="0" cy="-41" r="11" fill="#fff8e6"/><circle cx="0" cy="-41" r="5" fill="#f19a28"/></g></g>' +
     '</svg>';
 
   /* ---------- tap prompt + entry ---------- */
@@ -134,13 +135,13 @@ window.THEME = (function () {
     entry: entry, tapSticker: tapSticker, videoOverlay: videoOverlay,
     pageDecor: pageDecor, closingDecor: rule, rule: rule,
     bg: {   /* South Indian heritage parchment backgrounds */
-      date: 'assets/bg/bg-courtyard.jpg',
-      sangeet: 'assets/bg/bg-evening-lamps.jpg',
+      date: 'assets/bg/save-the-date-bg.jpg',
+      sangeet: 'assets/bg/sangeet-bg.jpg',
       wedding: 'assets/bg/bg-temple-pillar.jpg',
-      reception: 'assets/bg/bg-evening-lamps.jpg',
-      more: 'assets/bg/bg-garland-bells.jpg',
+      reception: 'assets/bg/reception-bg.jpg',
+      more: 'assets/bg/bg-garland-no-bells.jpg',
       story: 'assets/bg/bg-courtyard.jpg',
-      location: 'assets/bg/bg-temple-pillar.jpg',
+      location: 'assets/bg/location-bg.jpg',
       rsvp: 'assets/bg/bg-garland-bells.jpg',
       closing: 'assets/bg/bg-garland-bells.jpg'
     },

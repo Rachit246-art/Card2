@@ -68,20 +68,7 @@ window.THEME = (function () {
   function topCorners() { return T('c-tl', corner()) + T('c-tr', corner()); }
   function bottomCorners() { return T('c-bl', corner()) + T('c-br', corner()); }
   function diagCorners() { return T('c-tl', corner()) + T('c-br', corner()); }
-  function pageDecor(key) {
-    var B = '<div class="decor" aria-hidden="true">';
-    switch (key) {
-      case 'hero': return B + '</div>';
-      case 'date': return B + '</div>';
-      case 'sangeet': return B + bottomCorners() + '</div>';
-      case 'wedding': return B + corners() + '</div>';
-      case 'reception': return B + '</div>';
-      case 'more': return B + diagCorners() + '</div>';
-      case 'story': return B + shaft() + corners() + '</div>';
-      case 'location': return B + '</div>';
-      case 'rsvp': return B + '</div>';
-      case 'closing': return B + corners() + '</div>';
-    }
+  function pageDecor() {
     return '';
   }
 
